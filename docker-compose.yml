@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # 1. Menyiapkan Database
+  mongodb:
+    image: mongo
+    ports:
+      - "27017:27017"
+
+  # 2. Menyiapkan Backend
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+
+  # 3. Menyiapkan Frontend
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
